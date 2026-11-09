@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hudson | Portfolio</title>
+<style>
+:root{--bg:#faf8f3;--paper:#fff;--fg:#1d2330;--mut:#5d6573;--acc:#1f3a5f;--rule:#d9d4c7}
+@media (prefers-color-scheme:dark){:root{--bg:#14171d;--paper:#1b1f27;--fg:#e9e6dd;--mut:#a3a9b5;--acc:#9db8e0;--rule:#333843}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.7 Georgia,'Times New Roman',serif}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+header{text-align:center;padding:64px 0 32px;border-bottom:3px double var(--rule)}
+.eyebrow{font:600 .8rem/1 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+h1{font-size:clamp(2.2rem,7vw,3.4rem);margin:12px 0 4px;color:var(--acc);font-weight:normal}
+.tag{font-style:italic;color:var(--mut);margin:0}
+nav{display:flex;justify-content:center;gap:24px;margin-top:24px;font:.9rem system-ui,sans-serif}
+nav a{color:var(--acc);text-decoration:none;border-bottom:1px solid transparent}nav a:hover{border-color:var(--acc)}
+section{padding:40px 0 8px}
+h2{font-size:1.5rem;color:var(--acc);font-weight:normal;border-bottom:1px solid var(--rule);padding-bottom:6px;margin:0 0 20px}
+.about{text-align:justify}
+.proj{background:var(--paper);border:1px solid var(--rule);border-left:4px solid var(--acc);padding:20px 24px;margin:0 0 20px}
+.proj .num{font:600 .75rem system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--mut)}
+.proj h3{margin:4px 0 2px;font-size:1.3rem;font-weight:bold}
+.meta{font:italic .95rem Georgia,serif;color:var(--mut);margin:0 0 10px}
+.proj p{margin:0 0 10px}
+dl{margin:0;font-size:.95rem}dt{font:600 .75rem system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-top:8px}dd{margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;font-family:system-ui,sans-serif}
+.filters button{background:none;border:1px solid var(--rule);color:var(--fg);padding:4px 12px;font-size:.8rem;cursor:pointer}
+.filters button.on{background:var(--acc);color:var(--paper);border-color:var(--acc)}
+footer{border-top:3px double var(--rule);margin-top:40px;padding:24px 0 48px;text-align:center;color:var(--mut);font-size:.9rem}
+footer a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="eyebrow">Academic Portfolio</div>
+<h1 id="name"></h1>
+<p class="tag" id="tagline"></p>
+<nav><a href="#about">About</a><a href="#works">Selected Works</a><a href="#contact">Contact</a></nav>
+</header>
+<section id="about"><h2>Abstract</h2><p class="about" id="about-text"></p></section>
+<section id="works"><h2>Selected Works</h2><div class="filters" id="filters"></div><div id="grid"></div></section>
+<footer id="contact">Source code and further work on <a id="gh" href="#">GitHub</a>.<br>This portfolio updates automatically from a project list.</footer>
+</div>
+<script>
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function render(d){
+  document.getElementById('name').textContent=d.name;
+  document.getElementById('tagline').textContent=d.tagline;
+  document.getElementById('about-text').textContent=d.about;
+  document.getElementById('gh').href=d.github;
+  var types=['All'].concat(d.projects.map(function(p){return p.type}).filter(function(t,i,a){return a.indexOf(t)===i}));
+  var f=document.getElementById('filters'),g=document.getElementById('grid');
+  function show(t){
+    var n=0;
+    g.innerHTML=d.projects.filter(function(p){return t==='All'||p.type===t}).map(function(p){
+      n++;
+      return '<article class="proj"><div class="num">Project '+(n<10?'0':'')+n+'</div><h3>'+esc(p.title)+'</h3><p class="meta">'+esc(p.type)+(p.date?', '+esc(p.date):'')+'</p><p>'+esc(p.desc)+'</p><dl><dt>Technologies</dt><dd>'+p.tags.map(esc).join(', ')+'</dd>'+(p.skills?'<dt>Skills developed</dt><dd>'+esc(p.skills)+'</dd>':'')+(/^https:\/\/github\.com\//.test(p.url||'')?'<dt>Repository</dt><dd><a href="'+esc(p.url)+'">'+esc(p.url.replace('https://',''))+'</a></dd>':'')+'</dl></article>';}).join('');
+    Array.prototype.forEach.call(f.children,function(b){b.className=b.textContent===t?'on':''});
+  }
+  f.innerHTML='';
+  types.forEach(function(t){var b=document.createElement('button');b.textContent=t;b.onclick=function(){show(t)};f.appendChild(b)});
+  show('All');
+}
+if (Array.isArray(window.PORTFOLIO_PROJECTS)) render({name:window.PORTFOLIO_META.name,tagline:window.PORTFOLIO_META.tagline,about:window.PORTFOLIO_META.about,github:window.PORTFOLIO_META.github,projects:window.PORTFOLIO_PROJECTS});
+else fetch('projects.json').then(function(r){return r.json()}).then(render);
+</script>
+</body>
+</html>
