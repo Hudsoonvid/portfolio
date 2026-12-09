@@ -49,20 +49,17 @@ Cybersecurity
 
 ## 5. About Me page (10 pts, at least 2 blocks)
 **Block 1: Intro (image + text).** Add a photo or your pixel character, then edit this to be true to you:
-> Hi, I'm Hudson! I like building games, tools, and strange little web things, and I make them with Claude Code as my pair programmer. Since October 2026 I've published 10 projects on GitHub.
+> Hi, I'm Hudson! I like building games, tools, and strange little web things. Since October 2026 I've published 7 projects.
 > **Fun facts:** [fact 1] / [fact 2] / [fact 3]
 
 **Block 2: What I've built** (a bulleted list or a Collapsible text block). These are real projects from your portfolio:
+- **LOCKED OUT**: a puzzle game about getting your computer's password so you can slack off
 - **Site Mutagen**: a website that updates itself with every request
-- **Random-shi**: a growing collection of projects remade with Claude
-- **Swipe**: a single-file remote controller that runs in the browser
 - **Airlander**: a single-file airline management game
 - **Clefhanger**: a free, open-source music notation program
-- **HTML Games**: simple games that run in any browser
 - **Ball Sims**: customizable ball physics simulations
 - **Pop-Up**: an iPhone Duo puzzle game where the hinge angle is the puzzle
 - **Rate Days**: a site for rating each day of your life
-- **LOCKED OUT**: a puzzle game about getting your computer's password so you can slack off
 
 Add a **Button** -> `https://github.com/Hudsoonvid` ("See my code on GitHub").
 
