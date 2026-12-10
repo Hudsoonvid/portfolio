@@ -13,7 +13,5 @@
     {"title": "Pop-Up", "type": "Game Development", "date": "October 2026", "tags": ["Swift", "iOS"], "desc": "A puzzle game for the iPhone Duo where the angle of the hinge determines your viewing angle of the puzzles.", "skills": "Swift, device sensors, spatial puzzle design", "url": "https://github.com/Hudsoonvid/Pop-Up"},
     {"title": "Rate Days", "type": "Web Development", "date": "October 2026", "tags": ["TypeScript"], "desc": "A website for rating each day of your life, in the style of Series Graph.", "skills": "TypeScript, data visualization, user input design", "url": "https://github.com/Hudsoonvid/Rate-Days"}
   ],
-  "classwork": [
-    {"title": "Create My Website", "course": "Cybersecurity", "status": "In progress", "note": "Google Sites site with Home, About Me and Cybersecurity pages. Logo, favicon, footer and a QR code for sharing."}
-  ]
+  "classwork": []
 }
