@@ -7,7 +7,7 @@ git push  ->  GitHub (main)  ->  Apps Script web app  ->  Google Sites embed
                                   (re-reads the repo every 5 min)
 ```
 
-To change what is on the site, edit `projects.json` (project cards, links, classwork) or `index.html`, then push to `main`. Nothing to paste into Sites again.
+To change what is on the site, edit `projects.json` (project cards, links, cyber cards, coursework units) or `index.html`, then push to `main`. Nothing to paste into Sites again.
 
 ## One-time setup (about 5 minutes)
 
@@ -54,7 +54,7 @@ To preview a different branch before merging, add a Script Property named `BRANC
 
 ## Optional: show Google Classroom work
 
-The page already has a **Classroom log** section filled from `classwork` in `projects.json`. To have it fill itself from Classroom instead:
+The page already has a **Cybersecurity** section whose coursework list comes from `units` in `projects.json`. To have it fill itself from Classroom instead:
 
 1. In the Apps Script editor, **Services (+) -> Google Classroom API -> Add**.
 2. In `Code.gs`, set `CLASSROOM: true` (and, if you only want one class, `CLASSROOM_COURSE_MATCH: 'Cyber'`).

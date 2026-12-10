@@ -1,17 +1,509 @@
 {
-  "name": "Hudson",
-  "tagline": "Builds games and tools. Learning cybersecurity.",
-  "about": "I build small games, tools and strange little web things, and I'm learning how systems get broken so I can help keep them from breaking. Everything here was published between October and December 2026. Poke around, there are a few things hidden on this page.",
-  "github": "https://github.com/Hudsoonvid",
-  "featured": ["LOCKED OUT", "Site Mutagen"],
-  "projects": [
-    {"title": "LOCKED OUT", "type": "Game Development", "date": "October 2026", "tags": ["HTML", "JavaScript", "Google Sites"], "desc": "A puzzle game about getting the password to your computer so you can slack off. Search the museum, crack the clues, get logged in.", "skills": "Puzzle design, narrative, single-file release", "url": "https://github.com/Hudsoonvid/Cs-game", "site": "https://sites.google.com/myfsd.org/lockedout/city-museum-site"},
-    {"title": "Site Mutagen", "type": "Web Development", "date": "November 2026", "tags": ["HTML", "Google Sites", "Apps Script", "Automation"], "desc": "A website that updates with every request. Form submissions are checked and built into the page automatically, then shown live with no manual publishing.", "skills": "Automation pipelines, input validation, version control, web deployment", "url": "https://github.com/Hudsoonvid/site-mutagen", "site": "https://sites.google.com/myfsd.org/sitemutagen/mutagen"},
-    {"title": "Airlander", "type": "Game Development", "date": "November 2026", "tags": ["JavaScript"], "desc": "A single-file airline management game. Buy planes, pick routes, and try not to go bankrupt.", "skills": "Simulation logic, game economy design, state management", "url": "https://github.com/Hudsoonvid/airlander"},
-    {"title": "Clefhanger", "type": "Software Tools", "date": "November 2026", "tags": ["TypeScript"], "desc": "A free, open-source music notation program.", "skills": "TypeScript, rendering structured data, user interface design", "url": "https://github.com/Hudsoonvid/Clefhanger"},
-    {"title": "Ball Sims", "type": "Simulation", "date": "November 2026", "tags": ["JavaScript"], "desc": "Customizable ball physics simulations with sliders for everything.", "skills": "Physics simulation, parameter controls, animation", "url": "https://github.com/Hudsoonvid/ball-sims"},
-    {"title": "Pop-Up", "type": "Game Development", "date": "October 2026", "tags": ["Swift", "iOS"], "desc": "A puzzle game for the iPhone Duo where the angle of the hinge determines your viewing angle of the puzzles.", "skills": "Swift, device sensors, spatial puzzle design", "url": "https://github.com/Hudsoonvid/Pop-Up"},
-    {"title": "Rate Days", "type": "Web Development", "date": "October 2026", "tags": ["TypeScript"], "desc": "A website for rating each day of your life, in the style of Series Graph.", "skills": "TypeScript, data visualization, user input design", "url": "https://github.com/Hudsoonvid/Rate-Days"}
-  ],
-  "classwork": []
+ "name": "Hudson",
+ "tagline": "Builds games and tools. Learning cybersecurity.",
+ "about": "I build small games, tools and strange little web things, and I'm learning how systems get broken so I can help keep them from breaking. Everything here was published between October and December 2026. Poke around, there are a few things hidden on this page.",
+ "github": "https://github.com/Hudsoonvid",
+ "featured": [
+  "LOCKED OUT",
+  "Site Mutagen"
+ ],
+ "projects": [
+  {
+   "title": "LOCKED OUT",
+   "type": "Game Development",
+   "date": "October 2026",
+   "tags": [
+    "HTML",
+    "JavaScript",
+    "Google Sites"
+   ],
+   "desc": "A puzzle game about getting the password to your computer so you can slack off. Search the museum, crack the clues, get logged in.",
+   "skills": "Puzzle design, narrative, single-file release",
+   "url": "https://github.com/Hudsoonvid/Cs-game",
+   "site": "https://sites.google.com/myfsd.org/lockedout/city-museum-site"
+  },
+  {
+   "title": "Site Mutagen",
+   "type": "Web Development",
+   "date": "November 2026",
+   "tags": [
+    "HTML",
+    "Google Sites",
+    "Apps Script",
+    "Automation"
+   ],
+   "desc": "A website that updates with every request. Form submissions are checked and built into the page automatically, then shown live with no manual publishing.",
+   "skills": "Automation pipelines, input validation, version control, web deployment",
+   "url": "https://github.com/Hudsoonvid/site-mutagen",
+   "site": "https://sites.google.com/myfsd.org/sitemutagen/mutagen"
+  },
+  {
+   "title": "Airlander",
+   "type": "Game Development",
+   "date": "November 2026",
+   "tags": [
+    "JavaScript"
+   ],
+   "desc": "A single-file airline management game. Buy planes, pick routes, and try not to go bankrupt.",
+   "skills": "Simulation logic, game economy design, state management",
+   "url": "https://github.com/Hudsoonvid/airlander"
+  },
+  {
+   "title": "Clefhanger",
+   "type": "Software Tools",
+   "date": "November 2026",
+   "tags": [
+    "TypeScript"
+   ],
+   "desc": "A free, open-source music notation program.",
+   "skills": "TypeScript, rendering structured data, user interface design",
+   "url": "https://github.com/Hudsoonvid/Clefhanger"
+  },
+  {
+   "title": "Ball Sims",
+   "type": "Simulation",
+   "date": "November 2026",
+   "tags": [
+    "JavaScript"
+   ],
+   "desc": "Customizable ball physics simulations with sliders for everything.",
+   "skills": "Physics simulation, parameter controls, animation",
+   "url": "https://github.com/Hudsoonvid/ball-sims"
+  },
+  {
+   "title": "Pop-Up",
+   "type": "Game Development",
+   "date": "October 2026",
+   "tags": [
+    "Swift",
+    "iOS"
+   ],
+   "desc": "A puzzle game for the iPhone Duo where the angle of the hinge determines your viewing angle of the puzzles.",
+   "skills": "Swift, device sensors, spatial puzzle design",
+   "url": "https://github.com/Hudsoonvid/Pop-Up"
+  },
+  {
+   "title": "Rate Days",
+   "type": "Web Development",
+   "date": "October 2026",
+   "tags": [
+    "TypeScript"
+   ],
+   "desc": "A website for rating each day of your life, in the style of Series Graph.",
+   "skills": "TypeScript, data visualization, user input design",
+   "url": "https://github.com/Hudsoonvid/Rate-Days"
+  }
+ ],
+ "classwork": [],
+ "cyber": [
+  {
+   "title": "LOCKED OUT",
+   "kind": "Puzzle game",
+   "desc": "A puzzle game about getting the password to your computer. Search the museum, crack the clues, get logged in.",
+   "tags": [
+    "Puzzle design",
+    "Clues",
+    "Escape room"
+   ],
+   "url": "https://sites.google.com/myfsd.org/lockedout/city-museum-site",
+   "code": "https://github.com/Hudsoonvid/Cs-game"
+  },
+  {
+   "title": "Site Mutagen",
+   "kind": "Secure automation",
+   "desc": "A website that rebuilds itself. Form submissions are validated, built into the page automatically and shown live.",
+   "tags": [
+    "Input validation",
+    "Apps Script",
+    "Automation"
+   ],
+   "url": "https://sites.google.com/myfsd.org/sitemutagen/mutagen",
+   "code": "https://github.com/Hudsoonvid/site-mutagen"
+  },
+  {
+   "title": "Escape Room (Unit 3)",
+   "kind": "Class project",
+   "desc": "Wrote a storyline, planned the puzzles, laid out the room, had classmates playtest it and gave feedback on theirs, then shipped the final version.",
+   "tags": [
+    "Storyline",
+    "Puzzles",
+    "Playtesting"
+   ]
+  },
+  {
+   "title": "Enigma and ciphers (Unit 2)",
+   "kind": "Class project",
+   "desc": "Built an Enigma machine out of a Pringles can, decoded and wrote Pigpen messages, and worked through symmetric and asymmetric encryption.",
+   "tags": [
+    "Enigma",
+    "Pigpen",
+    "Encryption"
+   ]
+  },
+  {
+   "title": "Malware poster and comic (Unit 1)",
+   "kind": "Class project",
+   "desc": "Made a public-awareness poster about malware in Adobe Express and a comic strip about common cyberattacks and how to prevent them.",
+   "tags": [
+    "Malware",
+    "Awareness",
+    "Prevention"
+   ]
+  },
+  {
+   "title": "This website",
+   "kind": "Final project",
+   "desc": "The Cyber 1 website assignment: a portfolio with a 3D voxel version of me, a hidden puzzle lab, and a live link to my projects.",
+   "tags": [
+    "Web",
+    "Voxels",
+    "Puzzles"
+   ],
+   "url": "https://github.com/Hudsoonvid/portfolio"
+  }
+ ],
+ "units": [
+  {
+   "unit": "Final project",
+   "note": "Cyber 1 website, shared with the school",
+   "items": [
+    {
+     "title": "Website: update everything and share it so the school can view it",
+     "status": "In progress"
+    }
+   ]
+  },
+  {
+   "unit": "Swift",
+   "note": "Swift Playgrounds: commands, functions, loops, conditionals, logic",
+   "items": [
+    {
+     "title": "Ch. 5 Logical Operators (extra credit)",
+     "status": "Turned in"
+    },
+    {
+     "title": "Ch. 4 Conditional Code (extra credit)",
+     "status": "Turned in"
+    },
+    {
+     "title": "Ch. 3 For Loops",
+     "status": "Turned in"
+    },
+    {
+     "title": "Ch. 2 Functions",
+     "status": "Turned in"
+    },
+    {
+     "title": "Ch. 1 Commands",
+     "status": "Turned in"
+    },
+    {
+     "title": "Install Swift Playgrounds and add Learn to Code 1",
+     "status": "Turned in"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 1: Cybersecurity and You",
+   "note": "CodeHS: digital footprint, personal data, ethics, cyberattacks",
+   "items": [
+    {
+     "title": "1.8 Unit 1 quiz",
+     "status": "Turned in"
+    },
+    {
+     "title": "1.7 Cyberattack poster: malware (Adobe Express)",
+     "status": "Turned in"
+    },
+    {
+     "title": "1.7 Common cyberattacks and prevention: comic strip (Pixton)",
+     "status": "Turned in"
+    },
+    {
+     "title": "1.6 Cybersecurity Essentials: AAA framework and the CIA triad",
+     "status": "Turned in"
+    },
+    {
+     "title": "1.5 Personal Data Security",
+     "status": "Turned in"
+    },
+    {
+     "title": "1.4 Cyber Ethics and Laws",
+     "status": "Turned in"
+    },
+    {
+     "title": "1.3 Can all information be trusted?",
+     "status": "Turned in"
+    },
+    {
+     "title": "1.2 Personal Data and Collection",
+     "status": "Turned in"
+    },
+    {
+     "title": "Lesson 1.1 Digital Footprint and Responsibility",
+     "status": "Turned in"
+    },
+    {
+     "title": "My Footprint: reflection on my daily online activity",
+     "status": "Turned in"
+    },
+    {
+     "title": "Get Organized: Google Drive and Docs, shared Cybersecurity folder",
+     "status": "Turned in"
+    },
+    {
+     "title": "Cyber 1 syllabus and student agreement",
+     "status": "Turned in"
+    },
+    {
+     "title": "Create your avatar (Pixton)",
+     "status": "Turned in"
+    },
+    {
+     "title": "Emoji name card",
+     "status": "Turned in"
+    },
+    {
+     "title": "Getting to know you",
+     "status": "Turned in"
+    },
+    {
+     "title": "BrainPop: Social Media",
+     "status": "Turned in"
+    },
+    {
+     "title": "BrainPop: Malware",
+     "status": "Turned in"
+    },
+    {
+     "title": "BrainPop: Hackers",
+     "status": "Turned in"
+    },
+    {
+     "title": "BrainPop: Information Privacy",
+     "status": "Turned in"
+    },
+    {
+     "title": "BrainPop: Online Safety",
+     "status": "Turned in"
+    },
+    {
+     "title": "BrainPop: Online Sources",
+     "status": "Turned in"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 2: Cryptography",
+   "note": "Ciphers, encryption and authentication",
+   "items": [
+    {
+     "title": "2.5 Cryptography quiz",
+     "status": "Turned in"
+    },
+    {
+     "title": "2.4 Authentication methods",
+     "status": "Turned in"
+    },
+    {
+     "title": "2.3 Asymmetric encryption",
+     "status": "Turned in"
+    },
+    {
+     "title": "2.2 Symmetric encryption",
+     "status": "Turned in"
+    },
+    {
+     "title": "2.1 Cryptography: then, now and future",
+     "status": "Turned in"
+    },
+    {
+     "title": "Enigma machine (built from a Pringles can)",
+     "status": "Turned in"
+    },
+    {
+     "title": "Pigpen cipher worksheet and my own coded message",
+     "status": "Turned in"
+    },
+    {
+     "title": "BrainPop: Navajo Code Talkers",
+     "status": "Turned in"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 3: Create an Escape Room",
+   "note": "Storyline, puzzles, layout, playtesting",
+   "items": [
+    {
+     "title": "3.1.6 Final escape room, updated after classmate feedback",
+     "status": "Turned in"
+    },
+    {
+     "title": "3.1.5 Test classmates' escape rooms and give feedback",
+     "status": "Turned in"
+    },
+    {
+     "title": "3.1.4 Escape room layout (draft)",
+     "status": "Turned in"
+    },
+    {
+     "title": "3.1.3 Plan and create puzzles",
+     "status": "Turned in"
+    },
+    {
+     "title": "3.1.2 Create a storyline",
+     "status": "Turned in"
+    },
+    {
+     "title": "3.1.1 Escape room project overview",
+     "status": "Turned in"
+    }
+   ]
+  },
+  {
+   "unit": "What is the Web?",
+   "note": "How the internet and websites work",
+   "items": [
+    {
+     "title": "1.5 Getting started quiz",
+     "status": "Turned in"
+    },
+    {
+     "title": "1.3 Viewing Websites",
+     "status": "Turned in"
+    },
+    {
+     "title": "1.2 The Internet",
+     "status": "Turned in"
+    },
+    {
+     "title": "1.1 Welcome",
+     "status": "Turned in"
+    },
+    {
+     "title": "Edpuzzle: How Does the Internet Work?",
+     "status": "Turned in"
+    },
+    {
+     "title": "Edpuzzle: How the Internet Works",
+     "status": "Turned in"
+    },
+    {
+     "title": "Edpuzzle: Internet",
+     "status": "Turned in"
+    },
+    {
+     "title": "Edpuzzle: Who Invented the Internet?",
+     "status": "Turned in"
+    }
+   ]
+  },
+  {
+   "unit": "IT infrastructure and systems",
+   "note": "Hardware, networks, storage and operating systems",
+   "items": [
+    {
+     "title": "Cybersecurity Essentials",
+     "status": "Turned in"
+    },
+    {
+     "title": "6.5 Network Devices",
+     "status": "Turned in"
+    },
+    {
+     "title": "6.4 Storage Options",
+     "status": "Turned in"
+    },
+    {
+     "title": "6.3 Peripheral Devices",
+     "status": "Turned in"
+    },
+    {
+     "title": "6.2 Lab: Computer Disassembly",
+     "status": "Turned in"
+    },
+    {
+     "title": "6.1 Internal Components",
+     "status": "Turned in"
+    },
+    {
+     "title": "4.1 Operating System",
+     "status": "Turned in"
+    }
+   ]
+  },
+  {
+   "unit": "Code.org and CreatiCode",
+   "note": "App Lab and block-based game building",
+   "items": [
+    {
+     "title": "Intro to App Lab: built and shared an app",
+     "status": "Turned in"
+    },
+    {
+     "title": "CreatiCode 1.4 Project, worksheet and quiz",
+     "status": "Turned in"
+    },
+    {
+     "title": "CreatiCode 1.3 Build Your First Game",
+     "status": "Turned in"
+    },
+    {
+     "title": "CreatiCode 1.2 Build Your First Scene",
+     "status": "Turned in"
+    },
+    {
+     "title": "CreatiCode 1.1 Getting Started",
+     "status": "Turned in"
+    }
+   ]
+  },
+  {
+   "unit": "BrainPop: computing",
+   "note": "Short lessons on how computers and the internet work",
+   "items": [
+    {
+     "title": "Ada Lovelace",
+     "status": "Turned in"
+    },
+    {
+     "title": "Grace Hopper",
+     "status": "Turned in"
+    },
+    {
+     "title": "Computational Thinking",
+     "status": "Turned in"
+    },
+    {
+     "title": "Emails and IM",
+     "status": "Turned in"
+    },
+    {
+     "title": "The Internet",
+     "status": "Turned in"
+    },
+    {
+     "title": "Binary",
+     "status": "Turned in"
+    },
+    {
+     "title": "Computer Programming",
+     "status": "Turned in"
+    },
+    {
+     "title": "Cloud Computing",
+     "status": "Turned in"
+    },
+    {
+     "title": "Computers",
+     "status": "Turned in"
+    },
+    {
+     "title": "Computer History",
+     "status": "Turned in"
+    }
+   ]
+  }
+ ]
 }

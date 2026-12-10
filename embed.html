@@ -169,6 +169,32 @@ h1.glitch .gl:after{opacity:.9;color:var(--acc2);transform:translate(4px,0);clip
 .ti{font:500 14px var(--sans);padding:10px 15px;border-radius:11px;background:var(--panel);border:1px solid var(--line);text-decoration:none;transition:all .2s;display:flex;gap:9px;align-items:center}
 .ti:hover{border-color:var(--acc);transform:translateY(-3px);box-shadow:0 8px 24px var(--glow)}
 .ti i{width:8px;height:8px;background:var(--acc2);display:block}
+/* cybersecurity */
+.cyb{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:46px}
+.cb{position:relative;display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px 24px 20px;overflow:hidden;transition:border-color .2s,transform .2s,box-shadow .2s}
+.cb:hover{border-color:var(--acc);transform:translateY(-4px);box-shadow:0 12px 34px var(--glow)}
+.cb.big{grid-column:span 1}
+.cb:before{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;background:var(--acc);opacity:.07;transform:rotate(45deg)}
+.cb .k{font:600 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--acc2)}
+.cb h4{font:700 26px/1.1 var(--px)}.cb p{color:var(--mut);font-size:15px}
+.cb .tgs{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}.cb .tgs i{font:500 12px var(--mono);font-style:normal;padding:4px 9px;border-radius:7px;border:1px solid var(--line);color:var(--mut)}
+.cb .ln{display:flex;gap:10px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.cb .ln a{font:600 13px var(--sans);text-decoration:none;color:#14100d;background:var(--acc);padding:8px 14px;border-radius:99px}
+.cb .ln a.g{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px var(--line)}
+.cb .ln a:hover{filter:brightness(1.1)}
+.cb.hot{border-color:rgba(217,119,87,.55);background:linear-gradient(160deg,rgba(217,119,87,.13),var(--panel) 60%)}
+.cyh{font:700 22px var(--px);margin:0 0 14px;color:var(--fg)}
+.un{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.un summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;padding:16px 22px}
+.un summary::-webkit-details-marker{display:none}
+.un summary h5{font:700 19px var(--px)}.un summary p{grid-column:1;color:var(--mut);font-size:14px}
+.un summary .pill{grid-row:1/3;grid-column:2}
+.un summary:hover h5{color:var(--acc)}
+.un[open]{border-color:var(--acc)}
+.un ul{list-style:none;margin:0;padding:0 22px 14px;display:grid;gap:2px}
+.un li{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
+.un li span{color:var(--fg)}.un li em{font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;font-style:normal;color:var(--acc2);white-space:nowrap}.un li em.p{color:var(--acc)}
+@media(max-width:760px){.cyb{grid-template-columns:1fr}}
 /* classroom */
 .cls{display:grid;gap:12px}
 .cw{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 22px;transition:border-color .2s,transform .2s}
@@ -284,7 +310,7 @@ body.shake main,body.shake footer{animation:pshake .5s}@keyframes pshake{20%{tra
   <a href="#featured" data-s="featured">Featured</a>
   <a href="#projects" data-s="projects">Projects</a>
   <a href="#timeline" data-s="timeline" class="m hide">Timeline</a>
-  <a href="#classroom" data-s="classroom" class="m hide">Classroom</a>
+  <a href="#classroom" data-s="classroom" class="m hide">Cybersecurity</a>
   <a href="#about" data-s="about" class="m">About me</a>
   <a href="#cyberlab" data-s="cyberlab" class="m dlc-only">Cyber Lab</a>
 </nav>
@@ -341,9 +367,11 @@ body.shake main,body.shake footer{animation:pshake .5s}@keyframes pshake{20%{tra
 </section>
 
 <section id="classroom">
-  <div class="kick rv">Classroom</div>
-  <h2 class="rv" data-scr="Classroom log.">Classroom log.</h2>
-  <p class="lede rv" id="clsl">Coursework I'm working on and what I've turned in.</p>
+  <div class="kick rv">Cybersecurity</div>
+  <h2 class="rv" data-scr="Cybersecurity.">Cybersecurity.</h2>
+  <p class="lede rv" id="clsl">The big cyber things I've built and everything I've done in my Cyber 1 class.</p>
+  <div class="cyb" id="cyb"></div>
+  <h3 class="cyh rv">Cyber 1 coursework</h3>
   <div class="cls" id="cls"></div>
 </section>
 
@@ -481,7 +509,418 @@ body.shake main,body.shake footer{animation:pshake .5s}@keyframes pshake{20%{tra
    "url": "https://github.com/Hudsoonvid/Rate-Days"
   }
  ],
- "classwork": []
+ "classwork": [],
+ "cyber": [
+  {
+   "title": "LOCKED OUT",
+   "kind": "Puzzle game",
+   "desc": "A puzzle game about getting the password to your computer. Search the museum, crack the clues, get logged in.",
+   "tags": [
+    "Puzzle design",
+    "Clues",
+    "Escape room"
+   ],
+   "url": "https://sites.google.com/myfsd.org/lockedout/city-museum-site",
+   "code": "https://github.com/Hudsoonvid/Cs-game"
+  },
+  {
+   "title": "Site Mutagen",
+   "kind": "Secure automation",
+   "desc": "A website that rebuilds itself. Form submissions are validated, built into the page automatically and shown live.",
+   "tags": [
+    "Input validation",
+    "Apps Script",
+    "Automation"
+   ],
+   "url": "https://sites.google.com/myfsd.org/sitemutagen/mutagen",
+   "code": "https://github.com/Hudsoonvid/site-mutagen"
+  },
+  {
+   "title": "Escape Room (Unit 3)",
+   "kind": "Class project",
+   "desc": "Wrote a storyline, planned the puzzles, laid out the room, had classmates playtest it and gave feedback on theirs, then shipped the final version.",
+   "tags": [
+    "Storyline",
+    "Puzzles",
+    "Playtesting"
+   ]
+  },
+  {
+   "title": "Enigma and ciphers (Unit 2)",
+   "kind": "Class project",
+   "desc": "Built an Enigma machine out of a Pringles can, decoded and wrote Pigpen messages, and worked through symmetric and asymmetric encryption.",
+   "tags": [
+    "Enigma",
+    "Pigpen",
+    "Encryption"
+   ]
+  },
+  {
+   "title": "Malware poster and comic (Unit 1)",
+   "kind": "Class project",
+   "desc": "Made a public-awareness poster about malware in Adobe Express and a comic strip about common cyberattacks and how to prevent them.",
+   "tags": [
+    "Malware",
+    "Awareness",
+    "Prevention"
+   ]
+  },
+  {
+   "title": "This website",
+   "kind": "Final project",
+   "desc": "The Cyber 1 website assignment: a portfolio with a 3D voxel version of me, a hidden puzzle lab, and a live link to my projects.",
+   "tags": [
+    "Web",
+    "Voxels",
+    "Puzzles"
+   ],
+   "url": "https://github.com/Hudsoonvid/portfolio"
+  }
+ ],
+ "units": [
+  {
+   "unit": "Final project",
+   "note": "Cyber 1 website, shared with the school",
+   "items": [
+    {
+     "title": "Website: update everything and share it so the school can view it",
+     "status": "In progress"
+    }
+   ]
+  },
+  {
+   "unit": "Swift",
+   "note": "Swift Playgrounds: commands, functions, loops, conditionals, logic",
+   "items": [
+    {
+     "title": "Ch. 5 Logical Operators (extra credit)",
+     "status": "Turned in"
+    },
+    {
+     "title": "Ch. 4 Conditional Code (extra credit)",
+     "status": "Turned in"
+    },
+    {
+     "title": "Ch. 3 For Loops",
+     "status": "Turned in"
+    },
+    {
+     "title": "Ch. 2 Functions",
+     "status": "Turned in"
+    },
+    {
+     "title": "Ch. 1 Commands",
+     "status": "Turned in"
+    },
+    {
+     "title": "Install Swift Playgrounds and add Learn to Code 1",
+     "status": "Turned in"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 1: Cybersecurity and You",
+   "note": "CodeHS: digital footprint, personal data, ethics, cyberattacks",
+   "items": [
+    {
+     "title": "1.8 Unit 1 quiz",
+     "status": "Turned in"
+    },
+    {
+     "title": "1.7 Cyberattack poster: malware (Adobe Express)",
+     "status": "Turned in"
+    },
+    {
+     "title": "1.7 Common cyberattacks and prevention: comic strip (Pixton)",
+     "status": "Turned in"
+    },
+    {
+     "title": "1.6 Cybersecurity Essentials: AAA framework and the CIA triad",
+     "status": "Turned in"
+    },
+    {
+     "title": "1.5 Personal Data Security",
+     "status": "Turned in"
+    },
+    {
+     "title": "1.4 Cyber Ethics and Laws",
+     "status": "Turned in"
+    },
+    {
+     "title": "1.3 Can all information be trusted?",
+     "status": "Turned in"
+    },
+    {
+     "title": "1.2 Personal Data and Collection",
+     "status": "Turned in"
+    },
+    {
+     "title": "Lesson 1.1 Digital Footprint and Responsibility",
+     "status": "Turned in"
+    },
+    {
+     "title": "My Footprint: reflection on my daily online activity",
+     "status": "Turned in"
+    },
+    {
+     "title": "Get Organized: Google Drive and Docs, shared Cybersecurity folder",
+     "status": "Turned in"
+    },
+    {
+     "title": "Cyber 1 syllabus and student agreement",
+     "status": "Turned in"
+    },
+    {
+     "title": "Create your avatar (Pixton)",
+     "status": "Turned in"
+    },
+    {
+     "title": "Emoji name card",
+     "status": "Turned in"
+    },
+    {
+     "title": "Getting to know you",
+     "status": "Turned in"
+    },
+    {
+     "title": "BrainPop: Social Media",
+     "status": "Turned in"
+    },
+    {
+     "title": "BrainPop: Malware",
+     "status": "Turned in"
+    },
+    {
+     "title": "BrainPop: Hackers",
+     "status": "Turned in"
+    },
+    {
+     "title": "BrainPop: Information Privacy",
+     "status": "Turned in"
+    },
+    {
+     "title": "BrainPop: Online Safety",
+     "status": "Turned in"
+    },
+    {
+     "title": "BrainPop: Online Sources",
+     "status": "Turned in"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 2: Cryptography",
+   "note": "Ciphers, encryption and authentication",
+   "items": [
+    {
+     "title": "2.5 Cryptography quiz",
+     "status": "Turned in"
+    },
+    {
+     "title": "2.4 Authentication methods",
+     "status": "Turned in"
+    },
+    {
+     "title": "2.3 Asymmetric encryption",
+     "status": "Turned in"
+    },
+    {
+     "title": "2.2 Symmetric encryption",
+     "status": "Turned in"
+    },
+    {
+     "title": "2.1 Cryptography: then, now and future",
+     "status": "Turned in"
+    },
+    {
+     "title": "Enigma machine (built from a Pringles can)",
+     "status": "Turned in"
+    },
+    {
+     "title": "Pigpen cipher worksheet and my own coded message",
+     "status": "Turned in"
+    },
+    {
+     "title": "BrainPop: Navajo Code Talkers",
+     "status": "Turned in"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 3: Create an Escape Room",
+   "note": "Storyline, puzzles, layout, playtesting",
+   "items": [
+    {
+     "title": "3.1.6 Final escape room, updated after classmate feedback",
+     "status": "Turned in"
+    },
+    {
+     "title": "3.1.5 Test classmates' escape rooms and give feedback",
+     "status": "Turned in"
+    },
+    {
+     "title": "3.1.4 Escape room layout (draft)",
+     "status": "Turned in"
+    },
+    {
+     "title": "3.1.3 Plan and create puzzles",
+     "status": "Turned in"
+    },
+    {
+     "title": "3.1.2 Create a storyline",
+     "status": "Turned in"
+    },
+    {
+     "title": "3.1.1 Escape room project overview",
+     "status": "Turned in"
+    }
+   ]
+  },
+  {
+   "unit": "What is the Web?",
+   "note": "How the internet and websites work",
+   "items": [
+    {
+     "title": "1.5 Getting started quiz",
+     "status": "Turned in"
+    },
+    {
+     "title": "1.3 Viewing Websites",
+     "status": "Turned in"
+    },
+    {
+     "title": "1.2 The Internet",
+     "status": "Turned in"
+    },
+    {
+     "title": "1.1 Welcome",
+     "status": "Turned in"
+    },
+    {
+     "title": "Edpuzzle: How Does the Internet Work?",
+     "status": "Turned in"
+    },
+    {
+     "title": "Edpuzzle: How the Internet Works",
+     "status": "Turned in"
+    },
+    {
+     "title": "Edpuzzle: Internet",
+     "status": "Turned in"
+    },
+    {
+     "title": "Edpuzzle: Who Invented the Internet?",
+     "status": "Turned in"
+    }
+   ]
+  },
+  {
+   "unit": "IT infrastructure and systems",
+   "note": "Hardware, networks, storage and operating systems",
+   "items": [
+    {
+     "title": "Cybersecurity Essentials",
+     "status": "Turned in"
+    },
+    {
+     "title": "6.5 Network Devices",
+     "status": "Turned in"
+    },
+    {
+     "title": "6.4 Storage Options",
+     "status": "Turned in"
+    },
+    {
+     "title": "6.3 Peripheral Devices",
+     "status": "Turned in"
+    },
+    {
+     "title": "6.2 Lab: Computer Disassembly",
+     "status": "Turned in"
+    },
+    {
+     "title": "6.1 Internal Components",
+     "status": "Turned in"
+    },
+    {
+     "title": "4.1 Operating System",
+     "status": "Turned in"
+    }
+   ]
+  },
+  {
+   "unit": "Code.org and CreatiCode",
+   "note": "App Lab and block-based game building",
+   "items": [
+    {
+     "title": "Intro to App Lab: built and shared an app",
+     "status": "Turned in"
+    },
+    {
+     "title": "CreatiCode 1.4 Project, worksheet and quiz",
+     "status": "Turned in"
+    },
+    {
+     "title": "CreatiCode 1.3 Build Your First Game",
+     "status": "Turned in"
+    },
+    {
+     "title": "CreatiCode 1.2 Build Your First Scene",
+     "status": "Turned in"
+    },
+    {
+     "title": "CreatiCode 1.1 Getting Started",
+     "status": "Turned in"
+    }
+   ]
+  },
+  {
+   "unit": "BrainPop: computing",
+   "note": "Short lessons on how computers and the internet work",
+   "items": [
+    {
+     "title": "Ada Lovelace",
+     "status": "Turned in"
+    },
+    {
+     "title": "Grace Hopper",
+     "status": "Turned in"
+    },
+    {
+     "title": "Computational Thinking",
+     "status": "Turned in"
+    },
+    {
+     "title": "Emails and IM",
+     "status": "Turned in"
+    },
+    {
+     "title": "The Internet",
+     "status": "Turned in"
+    },
+    {
+     "title": "Binary",
+     "status": "Turned in"
+    },
+    {
+     "title": "Computer Programming",
+     "status": "Turned in"
+    },
+    {
+     "title": "Cloud Computing",
+     "status": "Turned in"
+    },
+    {
+     "title": "Computers",
+     "status": "Turned in"
+    },
+    {
+     "title": "Computer History",
+     "status": "Turned in"
+    }
+   ]
+  }
+ ]
 }</script>
 <script>
 /* ---------- Hudson: hi-res voxel character (WebGL2) ---------- */
@@ -1077,7 +1516,7 @@ document.title=NAME+' | Portfolio';
     var scr=p.title==='LOCKED OUT'?'<div class="crtbox" id="lockscr"><div class="row"><span>$ login</span></div><div class="row"><span>user: <b class="ok">'+esc(NAME.toLowerCase())+'</b></span></div><div class="row"><span>pass: </span><span id="lockpw" class="ok"></span><span class="c" style="display:inline-block;width:8px;height:15px;background:#6bffb0;animation:blink 1s steps(2) infinite;margin-top:3px"></span></div><div class="row" id="lockmsg" style="margin-top:6px"></div><svg class="lock" viewBox="0 0 8 8" fill="#6bffb0" shape-rendering="crispEdges"><path d="M2 3V2h1V1h2v1h1v1H5V2H3v1zM1 3h6v4H1zM3 5h2v1H3z" fill-rule="evenodd"/></svg></div>'
       :p.title==='Site Mutagen'?'<canvas id="mut"></canvas><div class="mutlab" id="mutlab">build #1 &middot; deployed</div>'
       :'<div class="px" style="font-size:64px;color:var(--acc)">'+esc(p.title.charAt(0))+'</div>';
-    h+='<article class="fc rv tilt" data-card data-quip="'+esc(QUIPS[p.title]||'')+'" style="--d:'+(i*.12)+'s"><div class="scr">'+scr+'</div><div class="tx"><span class="star">&#9733; Featured &middot; '+esc(p.type)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.desc)+'</p><div class="tag-row">'+(p.tags||[]).map(function(t){return '<span class="tg">'+esc(t)+'</span>';}).join('')+'</div><div class="meta">'+esc(p.date||'')+(p.skills?' &middot; '+esc(p.skills):'')+'</div><div class="btns">'
+    h+='<article class="fc rv tilt" data-card data-quip="'+esc(QUIPS[p.title]||'')+'" style="--d:'+(i*.12)+'s"><div class="scr">'+scr+'</div><div class="tx"><span class="star">&#9733; Featured &middot; '+esc(p.type)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.desc)+'</p><div class="tag-row">'+(p.tags||[]).map(function(t){return '<span class="tgs">'+esc(t)+'</span>';}).join('')+'</div><div class="meta">'+esc(p.date||'')+(p.skills?' &middot; '+esc(p.skills):'')+'</div><div class="btns">'
       +(p.site?'<a class="btn p s mag" target="_blank" rel="noopener noreferrer" href="'+esc(safeUrl(p.site))+'">Open on Google Sites '+ARROW+'</a>':'')
       +(p.url?'<a class="btn s mag" target="_blank" rel="noopener noreferrer" href="'+esc(safeUrl(p.url))+'">Source code '+ARROW+'</a>':'')+'</div></div></article>';
   });
@@ -1087,7 +1526,7 @@ document.title=NAME+' | Portfolio';
   var types=[];rest.forEach(function(p){if(types.indexOf(p.type)<0)types.push(p.type);});
   $('#filters').innerHTML=['All'].concat(types).map(function(t,i){return '<button class="fl'+(i?'':' on')+'" data-f="'+esc(t)+'">'+esc(t)+'</button>';}).join('');
   $('#grid').innerHTML=rest.map(function(p,i){
-    return '<a class="pc rv tilt" data-card data-type="'+esc(p.type)+'" data-quip="'+esc(QUIPS[p.title]||'')+'" target="_blank" rel="noopener noreferrer" href="'+esc(link(p))+'" style="--d:'+((i%3)*.09)+'s">'+icon(p.type)+'<span class="ty">'+esc(p.type)+' &middot; '+esc(p.date||'')+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.desc)+'</p><div class="tag-row">'+(p.tags||[]).map(function(t){return '<span class="tg">'+esc(t)+'</span>';}).join('')+'</div><div class="go"><span>'+(p.site?'Open on Google Sites':'View on GitHub')+'</span><span>&#8599;</span></div></a>';
+    return '<a class="pc rv tilt" data-card data-type="'+esc(p.type)+'" data-quip="'+esc(QUIPS[p.title]||'')+'" target="_blank" rel="noopener noreferrer" href="'+esc(link(p))+'" style="--d:'+((i%3)*.09)+'s">'+icon(p.type)+'<span class="ty">'+esc(p.type)+' &middot; '+esc(p.date||'')+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.desc)+'</p><div class="tag-row">'+(p.tags||[]).map(function(t){return '<span class="tgs">'+esc(t)+'</span>';}).join('')+'</div><div class="go"><span>'+(p.site?'Open on Google Sites':'View on GitHub')+'</span><span>&#8599;</span></div></a>';
   }).join('');
   $('#filters').addEventListener('click',function(e){var b=e.target.closest('.fl');if(!b)return;$$('.fl').forEach(function(x){x.classList.toggle('on',x===b);});var f=b.getAttribute('data-f');$$('#grid .pc').forEach(function(c){c.classList.toggle('hide',f!=='All'&&c.getAttribute('data-type')!==f);});});
 })();
@@ -1106,9 +1545,18 @@ document.title=NAME+' | Portfolio';
   $('#tl').insertAdjacentHTML('beforeend',order.map(function(k){return '<div class="tm rv"><h4>'+esc(k)+'</h4><div class="its">'+groups[k].map(function(p){return '<a class="ti" target="_blank" rel="noopener noreferrer" href="'+esc(link(p))+'"><i></i>'+esc(p.title)+'</a>';}).join('')+'</div></div>';}).join(''));
 })();
 (function renderClass(){
-  var cw=DATA.classwork||[];
-  $('#cls').innerHTML=cw.length?cw.map(function(c,i){var st=String(c.status||''),d=/done|turned|submit|graded/i.test(st);return '<div class="cw rv" style="--d:'+i*.08+'s"><div class="ic"><svg viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><path d="M2 3h12v8H2zM4 5v4h8V5zM1 12h14v1H1z" fill-rule="evenodd"/></svg></div><div><h5>'+esc(c.title)+'</h5><p>'+esc((c.course?c.course+' \u00b7 ':'')+(c.note||''))+(c.due?' \u00b7 due '+esc(c.due):'')+'</p></div><span class="pill '+(d?'done':'prog')+'">'+esc(st||'Assigned')+'</span></div>';}).join(''):'<div class="meta">My cybersecurity class work will show up here.</div>';
-  if(DATA.classroomLive)$('#clsl').textContent='Pulled live from Google Classroom.';
+  var cy=DATA.cyber||[];
+  var ar='<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-1px;margin-left:4px"><path d="M4 12L12 4M5 4h7v7"/></svg>';
+  $('#cyb').innerHTML=cy.map(function(c,i){var l='';if(c.url)l+='<a target="_blank" rel="noopener noreferrer" href="'+esc(c.url)+'">'+(c.code?'Play it':'Open')+ar+'</a>';if(c.code)l+='<a class="g" target="_blank" rel="noopener noreferrer" href="'+esc(c.code)+'">Code'+ar+'</a>';
+    return '<div class="cb rv'+(c.code?' hot':'')+'" style="--d:'+i*.07+'s"><div class="k">'+esc(c.kind||'')+'</div><h4>'+esc(c.title)+'</h4><p>'+esc(c.desc||'')+'</p><div class="tgs">'+(c.tags||[]).map(function(t){return '<i>'+esc(t)+'</i>';}).join('')+'</div>'+(l?'<div class="ln">'+l+'</div>':'')+'</div>';}).join('');
+  var cw=DATA.classwork||[],un=DATA.units||[];
+  if(DATA.classroomLive&&cw.length){
+    $('#cls').innerHTML=cw.map(function(c,i){var st=String(c.status||''),d=/done|turned|submit|graded/i.test(st);return '<div class="cw rv" style="--d:'+i*.05+'s"><div class="ic"><svg viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><path d="M2 3h12v8H2zM4 5v4h8V5zM1 12h14v1H1z" fill-rule="evenodd"/></svg></div><div><h5>'+esc(c.title)+'</h5><p>'+esc((c.course?c.course+' \u00b7 ':'')+(c.note||''))+(c.due?' \u00b7 due '+esc(c.due):'')+'</p></div><span class="pill '+(d?'done':'prog')+'">'+esc(st||'Assigned')+'</span></div>';}).join('');
+    $('#clsl').textContent='Pulled live from Google Classroom.';
+  }else if(un.length){
+    $('#cls').innerHTML=un.map(function(u,i){var done=u.items.filter(function(x){return /turned|done|graded/i.test(x.status);}).length;
+      return '<details class="un rv" style="--d:'+i*.05+'s"><summary><h5>'+esc(u.unit)+'</h5><span class="pill '+(done===u.items.length?'done':'prog')+'">'+done+'/'+u.items.length+' done</span><p>'+esc(u.note||'')+'</p></summary><ul>'+u.items.map(function(x){var d=/turned|done|graded/i.test(x.status);return '<li><span>'+esc(x.title)+'</span><em'+(d?'':' class="p"')+'>'+esc(d?'Turned in':x.status)+'</em></li>';}).join('')+'</ul></details>';}).join('');
+  }else{$('#cls').innerHTML='<div class="meta">My cybersecurity class work will show up here.</div>';}
 })();
 $('#abt').textContent=DATA.about||'';
 (function renderFooter(){
@@ -1270,7 +1718,7 @@ function initWalker(){
   W.do=function(act,sec,params,txt,ms){CH.setAction(act,params||{});W.actUntil=CH.time+sec;if(txt)W.say(txt,ms||sec*1000);};
   W.onSection=function(id){
     if(id===W.lastSec)return;W.lastSec=id;if(W.sleep||!ready)return;
-    var q={home:null,featured:'these two live on google sites. go play!',projects:'pick a card, any card.',timeline:'two months, lots of projects.',classroom:'homework log. yes, i do my homework.',about:'that\'s me. hi again!'}[id];
+    var q={home:null,featured:'these two live on google sites. go play!',projects:'pick a card, any card.',timeline:'two months, lots of projects.',classroom:'cybersecurity! the good kind of hacking.',about:'that\'s me. hi again!'}[id];
     if(DLC&&SECX[id])q=pick(SECX[id]);
     if(q&&!W.secT[id]){W.secT[id]=1;setTimeout(function(){if(!W.sleep)W.say(q,3400);},500);}
   };
