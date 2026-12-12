@@ -298,11 +298,19 @@ body.shake main,body.shake footer{animation:pshake .5s}@keyframes pshake{20%{tra
 #sly{position:absolute;z-index:65;width:0;height:0;left:-200px;top:0;--w:92px}
 .sl-m{position:absolute;left:0;top:0;width:0;height:0}
 .sl-c{position:absolute;left:0;top:0;transform:translate(-50%,-50%)}
-.sl-b{position:relative;display:block;width:var(--w);height:56px;border:0;padding:0;border-radius:28px;background:var(--acc);color:#14100d;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;
- box-shadow:inset 0 -5px 0 rgba(0,0,0,.2),inset 0 3px 0 rgba(255,255,255,.22),0 12px 30px var(--glow);transition:width .3s cubic-bezier(.34,1.56,.64,1),border-radius .3s,background .2s;animation:slbob 3.2s ease-in-out infinite}
+.sl-b{position:relative;display:block;width:var(--w);height:56px;border:0;padding:0;border-radius:28px;color:#14100d;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+ background:radial-gradient(120% 90% at 26% 14%,rgba(255,255,255,.4) 0 16%,transparent 46%),radial-gradient(110% 80% at 72% 108%,rgba(105,22,0,.5),transparent 62%),var(--sc,var(--acc));
+ box-shadow:inset 0 -8px 13px rgba(105,22,0,.42),inset 0 6px 9px rgba(255,238,220,.6),inset 4px 0 7px rgba(255,205,165,.28),inset -3px 0 6px rgba(105,22,0,.22),0 14px 28px var(--glow),0 3px 0 rgba(0,0,0,.18);
+ transition:width .34s cubic-bezier(.34,1.7,.64,1);animation:slbob 3.2s ease-in-out infinite,slwob 2.3s ease-in-out infinite}
+.sl-b:before{content:"";position:absolute;left:11%;top:7%;width:38%;height:24%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.08));transform:rotate(-10deg);pointer-events:none}
+.sl-b:after{content:"";position:absolute;right:13%;top:15%;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.7);pointer-events:none}
+@keyframes slwob{0%,100%{border-radius:28px 31px 26px 29px/27px 26px 31px 28px}33%{border-radius:31px 26px 29px 27px/28px 31px 26px 27px}66%{border-radius:26px 29px 31px 26px/31px 27px 28px 30px}}
+.sl-dr{position:absolute;bottom:-4px;width:9px;height:9px;margin-left:-4px;border-radius:2px 2px 5px 5px/2px 2px 9px 9px;background:var(--sc,var(--acc));box-shadow:inset -2px 0 2px rgba(105,22,0,.3),inset 1px 1px 0 rgba(255,255,255,.35);transform-origin:50% 0;animation:sldrip 5.4s ease-in infinite;pointer-events:none}
+.sl-dr.a{left:30%}.sl-dr.b{left:68%;animation-duration:7.1s;animation-delay:-3.1s}
+@keyframes sldrip{0%,10%{transform:translateY(0) scaleY(.12);opacity:1}55%{transform:translateY(0) scaleY(1.5);opacity:1}64%{transform:translateY(0) scale(1,1.9);opacity:1}74%{transform:translateY(34px) scale(.8,.9);opacity:1}86%{transform:translateY(70px) scale(.6,.8);opacity:0}100%{transform:translateY(0) scaleY(.12);opacity:0}}
 .sl-b:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
-#sly.ball .sl-b{width:56px;border-radius:50%}
-#sly.mad .sl-b,#sly.spiky .sl-b{background:#e5603e}
+#sly.ball .sl-b{width:56px}
+#sly.mad,#sly.spiky{--sc:#e5603e}
 @keyframes slbob{0%,100%{transform:translateY(0) rotate(-2.5deg)}50%{transform:translateY(-7px) rotate(2.5deg)}}
 .sl-eyes{position:absolute;left:50%;top:13px;display:flex;gap:14px;transform:translate(calc(-50% + var(--ex,0px)),var(--ey,0px));transition:top .3s cubic-bezier(.34,1.56,.64,1),transform .3s,height .2s}
 #sly.ball .sl-eyes{top:50%;transform:translate(calc(-50% + var(--ex,0px)),calc(-50% + var(--ey,0px)))}
@@ -321,7 +329,12 @@ body.shake main,body.shake footer{animation:pshake .5s}@keyframes pshake{20%{tra
 .sl-ring{position:fixed;z-index:64;pointer-events:none;border-radius:50%;border:3px solid var(--acc)}
 .sl-ring.tiny{border-width:2px;border-color:var(--fg)}
 .sl-ring.rip{border:0;background:radial-gradient(circle,transparent 58%,rgba(217,119,87,.4) 60%,transparent 66%)}
-@media(prefers-reduced-motion:reduce){.sl-b{animation:none}.sl-eyes .e{animation:none}}
+/* slime splashes */
+.sl-fx{position:fixed;z-index:63;pointer-events:none}
+.sl-fx.pud{border-radius:52% 48% 46% 54%/62% 56% 44% 38%;background:radial-gradient(ellipse at 34% 28%,rgba(255,255,255,.6) 0 11%,transparent 30%),var(--acc);box-shadow:inset 0 -4px 6px rgba(105,22,0,.38),0 2px 10px var(--glow)}
+.sl-fx.dp{border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.75) 0 14%,transparent 34%),var(--acc);box-shadow:inset 0 -2px 3px rgba(105,22,0,.35)}
+.sl-fx.str{background:radial-gradient(ellipse at 50% 20%,rgba(255,255,255,.35),transparent 60%),var(--acc);clip-path:polygon(0 4%,50% 40%,100% 4%,100% 96%,50% 60%,0 96%)}
+@media(prefers-reduced-motion:reduce){.sl-dr{animation:none;opacity:0}.sl-b{animation:none}.sl-eyes .e{animation:none}}
 </style>
 </head>
 <body>
@@ -2094,7 +2107,7 @@ function labHelp(){return DLC?'\nlab commands:\n  nmap | ping | ssh | ifconfig |
    Chase it through the page; once it gets tired it dares you ("Click me.") and the next click wins. */
 (function(){
 var el=document.createElement('div');el.id='sly';
-el.innerHTML='<div class="sl-m"><div class="sl-c"><div class="sl-spk"></div><button type="button" class="sl-b" aria-label="A suspicious button that keeps running away. Click it if you can."><span class="sl-eyes"><i class="e"></i><i class="e"></i><b class="br l"></b><b class="br r"></b></span><span class="sl-t">Click me</span></button></div></div>';
+el.innerHTML='<div class="sl-m"><div class="sl-c"><div class="sl-spk"></div><button type="button" class="sl-b" aria-label="A suspicious button that keeps running away. Click it if you can."><span class="sl-eyes"><i class="e"></i><i class="e"></i><b class="br l"></b><b class="br r"></b></span><span class="sl-t">Click me</span><i class="sl-dr a"></i><i class="sl-dr b"></i></button></div></div>';
 document.body.appendChild(el);
 var M=el.querySelector('.sl-m'),B=el.querySelector('.sl-b'),T=el.querySelector('.sl-t'),EY=el.querySelector('.sl-eyes'),SPK=el.querySelector('.sl-spk');
 var ms=document.createElement('span');ms.className='sl-t sl-ms';B.appendChild(ms);
@@ -2113,6 +2126,18 @@ function center(){var r=B.getBoundingClientRect();return {x:r.left+r.width/2,y:r
 function ring(cx,cy,size,cls,n){var r=document.createElement('div');r.className='sl-ring '+(cls||'');r.style.cssText='left:'+cx+'px;top:'+cy+'px;width:'+size+'px;height:'+size+'px';document.body.appendChild(r);
   var a=r.animate([{transform:'translate(-50%,-50%) scale(.15)',opacity:.95},{transform:'translate(-50%,-50%) scale('+(cls==='rip'?9:1)+')',opacity:0}],{duration:RM?20:(n||600),easing:'cubic-bezier(.2,.7,.3,1)'});a.onfinish=function(){r.remove();};}
 
+/* slime: puddles, goo strands and flicked droplets (all fixed-position, client coordinates) */
+function cl(x,y){return {x:x-scrollX,y:y-scrollY};}
+function fx(cls,x,y,w,h,css){var d=document.createElement('div');d.className='sl-fx '+cls;d.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;'+(css||'');document.body.appendChild(d);return d;}
+function gone(a,d){a.onfinish=function(){d.remove();};}
+function puddle(x,y,s){if(RM)return;s=s||1;var d=fx('pud',x,y+16*s,60*s,20*s);
+  gone(d.animate([{transform:'translate(-50%,-50%) scale(.15,.1)',opacity:1},{offset:.14,transform:'translate(-50%,-50%) scale(1.15,1)',opacity:1},{offset:.7,transform:'translate(-50%,-50%) scale(1,.92)',opacity:.85},{transform:'translate(-50%,-30%) scale(1.06,.25)',opacity:0}],{duration:2400,easing:'ease-out'}),d);}
+function strand(x1,y1,x2,y2){if(RM)return;var dx=x2-x1,dy=y2-y1,d=Math.hypot(dx,dy);if(d<30)return;var a=Math.atan2(dy,dx)*180/Math.PI,t='translateY(-50%) rotate('+a+'deg) ';
+  var s=fx('str',x1,y1,d,14,'transform-origin:0 50%;transform:'+t);
+  gone(s.animate([{transform:t+'scaleY(1)',opacity:.95},{offset:.5,transform:t+'scaleY(.42)',opacity:.9},{offset:.85,transform:t+'scaleY(.1)',opacity:.7},{transform:t+'scaleY(0)',opacity:0}],{duration:760,easing:'ease-in'}),s);}
+function flick(x,y,n,pw){if(RM)return;for(var i=0;i<n;i++){var a=-Math.PI*rnd(.08,.92),v=rnd(70,230)*(pw||1),dx=Math.cos(a)*v,dy=Math.sin(a)*v,sz=rnd(6,15),d=fx('dp',x,y,sz,sz*1.2),t='translate(-50%,-50%) ';
+  gone(d.animate([{transform:t+'translate(0,0) scale(1)',opacity:1},{offset:.42,transform:t+'translate('+dx+'px,'+dy+'px) scale(1,1.15)',opacity:1,easing:'ease-in'},{transform:t+'translate('+dx*1.25+'px,'+(dy+rnd(130,230))+'px) scale(.55,1.7)',opacity:0}],{duration:rnd(800,1250)}),d);}}
+
 /* where can it go? positions are document coordinates, so scrolling is part of the hunt */
 function place(){if(hits||busy)return;var sec=document.getElementById('projects')||document.getElementById('about');var w=vw();
   setPos(Math.max(70,w-(w<700?64:Math.min(180,w*.14))),(sec?sec.offsetTop:700)+Math.min(sec?sec.offsetHeight*.3:200,320));}
@@ -2128,17 +2153,21 @@ function farTarget(){var h=docH(),vh=innerHeight,w=vw(),mid=scrollY+vh/2;
 /* a short zip: squash, stretch with blur, overshoot, settle */
 async function zip(nx,ny){
   var dx=nx-px,dy=ny-py,d=Math.hypot(dx,dy),a=Math.atan2(dy,dx)*180/Math.PI,dur=clamp(320+d*.4,420,900);
+  var sa=a>90?a-180:(a<-90?a+180:a);
   lastGone={x:px,y:py,t:Date.now()};blink();
-  var r='rotate('+a+'deg) ';
-  var p1=an(M,[{transform:r+'scale(1,1)',filter:'blur(0)'},{offset:.18,transform:r+'scale(.8,1.22)',filter:'blur(0)'},{offset:.42,transform:r+'scale(1.75,.58)',filter:'blur(3px)'},{offset:.8,transform:r+'scale(.9,1.12)',filter:'blur(0)'},{offset:.92,transform:r+'scale(1.05,.96)'},{transform:r+'scale(1,1)'}],dur);
+  var c0=cl(px,py),c1=cl(nx,ny);puddle(c0.x,c0.y,.8);setTimeout(function(){strand(c0.x,c0.y,c1.x,c1.y);},110);setTimeout(function(){puddle(c1.x,c1.y,.55);},dur*.8);
+  var r='rotate('+sa+'deg) ';
+  var p1=an(M,[{transform:r+'scale(1,1)',filter:'blur(0)'},{offset:.18,transform:r+'scale(.8,1.22)',filter:'blur(0)'},{offset:.42,transform:r+'scale(1.75,.58)',filter:'blur(3px)'},{offset:.78,transform:r+'scale(.84,1.2)',filter:'blur(0)'},{offset:.86,transform:r+'scale(1.14,.88)'},{offset:.93,transform:r+'scale(.96,1.06)'},{offset:.97,transform:r+'scale(1.02,.99)'},{transform:r+'scale(1,1)'}],dur+160);
   var o=el.animate([{transform:'translate(0,0)',offset:0},{transform:'translate(0,0)',offset:.2,easing:'cubic-bezier(.2,.9,.2,1)'},{transform:'translate('+dx*1.05+'px,'+dy*1.05+'px)',offset:.8},{transform:'translate('+dx+'px,'+dy+'px)'}],{duration:RM?20:dur,fill:'forwards'});
   await o.finished.catch(function(){});setPos(nx,ny);o.cancel();await p1;}
 /* a long jump: it vanishes and shows up somewhere else (that is the hunt) */
 async function hop(t){
   lastGone={x:px,y:py,t:Date.now()};blink();
-  var a=await an(M,[{transform:'scale(1,1)',opacity:1,filter:'blur(0)'},{offset:.4,transform:'scale(1.5,.5)',opacity:1},{transform:'scale(0,0)',opacity:0,filter:'blur(4px)'}],300,true);
+  var c0=cl(px,py);puddle(c0.x,c0.y,1.1);
+  var a=await an(M,[{transform:'scale(1,1)',opacity:1},{offset:.35,transform:'scale(.85,1.2)',opacity:1},{offset:.75,transform:'scale(1.9,.14)',opacity:1},{transform:'scale(2.1,.04)',opacity:0}],340,true);
   var to=farTarget();setPos(to[0],to[1]);if(t)label(t);a.cancel();M.style.transform='';
-  var b=an(M,[{transform:'scale(0,0)',opacity:0},{offset:.5,transform:'scale(.7,1.4)',opacity:1},{offset:.78,transform:'scale(1.12,.9)'},{transform:'scale(1,1)',opacity:1}],480);
+  var c1=cl(px,py);puddle(c1.x,c1.y,1.1);
+  var b=an(M,[{transform:'scale(2.1,.04)',opacity:0},{offset:.12,transform:'scale(1.9,.14)',opacity:1},{offset:.5,transform:'scale(.72,1.45)',opacity:1},{offset:.7,transform:'scale(1.16,.86)'},{offset:.86,transform:'scale(.96,1.05)'},{transform:'scale(1,1)',opacity:1}],640);
   var top=py-scrollY;if(top<10)toast('It ran off.','try looking up');else if(top>innerHeight-10)toast('It ran off.','try scrolling down');
   await b;}
 /* the text vanishes, the body squeezes into a ball, then stretches back out with the new word */
@@ -2178,9 +2207,9 @@ async function catchIt(){
     pose('scale(1.55,.5)',70,'ease-out');el.classList.add('spiky');
     var c=center();ring(c.x,c.y,70,'',700);ring(c.x,c.y,230,'rip',1500);setTimeout(function(){ring(c.x,c.y,230,'rip',1500);},180);setTimeout(function(){ring(c.x,c.y,230,'rip',1500);},360);
     var mn=document.querySelector('main');if(mn&&!RM)mn.animate([{transform:'translate(0,0)'},{transform:'translate(-6px,4px)'},{transform:'translate(5px,-4px)'},{transform:'translate(-3px,2px)'},{transform:'translate(0,0)'}],{duration:300});
-    burst(c.x,c.y,70);unlock('blob');
+    burst(c.x,c.y,50);flick(c.x,c.y,22,1.3);puddle(c.x,c.y,2.1);unlock('blob');
     await sleep(560);
-    B.style.cursor='';el.classList.remove('ball','mad','squint','spiky');label('Gotcha!');blink();pose('scale(1,1)',520);
+    B.style.cursor='';el.classList.remove('ball','mad','squint','spiky');label('Gotcha!');flick(c.x,c.y,8,.6);blink();pose('scale(1,1)',520);
     done=true;await sleep(520);
     if(W)W.say('ok ok. you got it.',2600);
     setTimeout(function(){if(!busy)label('You got me');},3200);
