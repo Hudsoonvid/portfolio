@@ -63,8 +63,6 @@ h2{font:700 clamp(30px,5vw,52px)/1.05 var(--px);margin:12px 0 10px;letter-spacin
 .lede{color:var(--mut);max-width:620px;margin-bottom:34px}
 /* hero */
 #home{min-height:100vh;padding-top:120px;display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:center}
-.hello{font:500 13px var(--mono);color:var(--acc2);letter-spacing:.08em;display:flex;align-items:center;gap:10px}
-.hello .dot{width:8px;height:8px;border-radius:50%;background:var(--acc2);box-shadow:0 0 0 0 var(--acc2);animation:ping 2s infinite;position:relative}
 @keyframes ping{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
 h1{font:700 clamp(64px,12vw,148px)/.88 var(--px);margin:16px 0 14px;letter-spacing:-.025em;position:relative}
 h1 span.u{display:inline-block;color:var(--acc);animation:cur 1.1s steps(2) infinite}
@@ -316,7 +314,6 @@ body.shake main,body.shake footer{animation:pshake .5s}@keyframes pshake{20%{tra
 <main>
 <section id="home">
   <div>
-    <div class="hello rv"><span class="dot"></span><span>hello, world. welcome to my corner of the internet</span></div>
     <h1 class="rv" style="--d:.1s" id="h1"><span class="gl" data-t="Hudson" id="name">Hudson</span><span class="u">_</span></h1>
     <div class="role rv" style="--d:.2s">i <span id="typed"></span><span class="c"></span></div>
     <div class="cta rv" style="--d:.3s">
