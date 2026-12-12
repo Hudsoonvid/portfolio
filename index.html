@@ -292,6 +292,35 @@ body.shake main,body.shake footer{animation:pshake .5s}@keyframes pshake{20%{tra
 @media(max-width:620px){.lab{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){body.shake main,body.shake footer{animation:none}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}.rv{opacity:1;transform:none;filter:none}.marq .tr{animation:none}}
+
+/* slippery button (secret) */
+#sly{position:absolute;z-index:65;width:0;height:0;left:-200px;top:0;--w:92px}
+.sl-m{position:absolute;left:0;top:0;width:0;height:0}
+.sl-c{position:absolute;left:0;top:0;transform:translate(-50%,-50%)}
+.sl-b{position:relative;display:block;width:var(--w);height:56px;border:0;padding:0;border-radius:28px;background:var(--acc);color:#14100d;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+ box-shadow:inset 0 -5px 0 rgba(0,0,0,.2),inset 0 3px 0 rgba(255,255,255,.22),0 12px 30px var(--glow);transition:width .3s cubic-bezier(.34,1.56,.64,1),border-radius .3s,background .2s;animation:slbob 3.2s ease-in-out infinite}
+.sl-b:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
+#sly.ball .sl-b{width:56px;border-radius:50%}
+#sly.mad .sl-b,#sly.spiky .sl-b{background:#e5603e}
+@keyframes slbob{0%,100%{transform:translateY(0) rotate(-2.5deg)}50%{transform:translateY(-7px) rotate(2.5deg)}}
+.sl-eyes{position:absolute;left:50%;top:13px;display:flex;gap:14px;transform:translate(calc(-50% + var(--ex,0px)),var(--ey,0px));transition:top .3s cubic-bezier(.34,1.56,.64,1),transform .3s,height .2s}
+#sly.ball .sl-eyes{top:50%;transform:translate(calc(-50% + var(--ex,0px)),calc(-50% + var(--ey,0px)))}
+.sl-eyes .e{display:block;width:8px;height:11px;border-radius:50%;background:#14100d;transition:height .18s;animation:slblink 4.6s infinite;transform-origin:50% 50%}
+@keyframes slblink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+#sly.bl .e{animation:none;transform:scaleY(.1)}
+#sly.mad .e,#sly.squint .e{height:5px}
+.sl-eyes .br{position:absolute;top:-8px;width:13px;height:3px;border-radius:2px;background:#14100d;opacity:0;transition:opacity .2s,transform .2s}
+.sl-eyes .br.l{left:-4px}.sl-eyes .br.r{right:-4px}
+#sly.mad .br{opacity:1}#sly.mad .br.l{transform:rotate(22deg)}#sly.mad .br.r{transform:rotate(-22deg)}
+.sl-t{position:absolute;left:0;right:0;bottom:9px;text-align:center;font:700 13px var(--mono);letter-spacing:.03em;white-space:nowrap;transition:opacity .15s}
+.sl-ms{visibility:hidden;left:-9999px;right:auto;width:auto;pointer-events:none}
+#sly.ball .sl-t{opacity:0}
+.sl-spk{position:absolute;left:50%;top:50%;width:104px;height:104px;margin:-52px 0 0 -52px;background:#e5603e;transform:scale(0);transition:transform .18s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+#sly.spiky .sl-spk{transform:scale(1)}
+.sl-ring{position:fixed;z-index:64;pointer-events:none;border-radius:50%;border:3px solid var(--acc)}
+.sl-ring.tiny{border-width:2px;border-color:var(--fg)}
+.sl-ring.rip{border:0;background:radial-gradient(circle,transparent 58%,rgba(217,119,87,.4) 60%,transparent 66%)}
+@media(prefers-reduced-motion:reduce){.sl-b{animation:none}.sl-eyes .e{animation:none}}
 </style>
 </head>
 <body>
@@ -1441,7 +1470,8 @@ var SECRETS=[
  {id:'cipher',n:'Codebreaker',h:'There is an encrypted file in the terminal.'},
  {id:'nap',n:'Power nap',h:'Leave him alone for a while.'},
  {id:'dizzy',n:'Dizzy',h:'Grab him and spin him around. A lot.'},
- {id:'bottom',n:'Bottom of the page',h:'Scroll all the way down and stay a moment.'}
+ {id:'bottom',n:'Bottom of the page',h:'Scroll all the way down and stay a moment.'},
+ {id:'blob',n:'Slippery',h:'A button somewhere on this page runs from the cursor. Chase it down. (On a phone: tap it, then go looking.)'}
 ];
 var BASEN=SECRETS.length;
 /* bonus level: these only exist once the first twelve are found */
@@ -2056,6 +2086,125 @@ function labHelp(){return DLC?'\nlab commands:\n  nmap | ping | ssh | ifconfig |
   $('#dgo').addEventListener('click',function(){$('#dm').classList.remove('open');var l=$('#cyberlab');if(l)l.scrollIntoView({behavior:RM?'auto':'smooth'});});
   $('#dlater').addEventListener('click',function(){$('#dm').classList.remove('open');});
   $('#dm').addEventListener('click',function(e){if(e.target.id==='dm')$('#dm').classList.remove('open');});
+})();
+
+/* ---------- the slippery button (secret #10) ----------
+   A little blob-button that runs from the cursor. Desktop: get close and it dodges. Phone: tap it and it jumps.
+   Chase it through the page; once it gets tired it dares you ("Click me.") and the next click wins. */
+(function(){
+var el=document.createElement('div');el.id='sly';
+el.innerHTML='<div class="sl-m"><div class="sl-c"><div class="sl-spk"></div><button type="button" class="sl-b" aria-label="A suspicious button that keeps running away. Click it if you can."><span class="sl-eyes"><i class="e"></i><i class="e"></i><b class="br l"></b><b class="br r"></b></span><span class="sl-t">Click me</span></button></div></div>';
+document.body.appendChild(el);
+var M=el.querySelector('.sl-m'),B=el.querySelector('.sl-b'),T=el.querySelector('.sl-t'),EY=el.querySelector('.sl-eyes'),SPK=el.querySelector('.sl-spk');
+var ms=document.createElement('span');ms.className='sl-t sl-ms';B.appendChild(ms);
+(function(){var p=[];for(var i=0;i<24;i++){var a=i/24*6.2832-1.5708,r=i%2?30:50;p.push((50+Math.cos(a)*r).toFixed(1)+'% '+(50+Math.sin(a)*r).toFixed(1)+'%');}SPK.style.clipPath='polygon('+p.join(',')+')';SPK.style.webkitClipPath=SPK.style.clipPath;})();
+var px=0,py=0,hits=0,busy=false,bait=false,baitT=0,done=!!found.blob,lastGone=null,coolUntil=0,mx=-999,my=-999;
+function sleep(n){return new Promise(function(r){setTimeout(r,RM?Math.min(n,40):n);});}
+function an(node,kf,dur,keep){var a=node.animate(kf,{duration:RM?20:dur,fill:keep?'forwards':'none'});return a.finished.then(function(){return a;},function(){return a;});}
+function setPos(x,y){px=x;py=y;el.style.left=x+'px';el.style.top=y+'px';}
+function vw(){return document.documentElement.clientWidth||innerWidth;}
+function docH(){return Math.max(document.body.scrollHeight,document.documentElement.scrollHeight);}
+function label(t){T.textContent=t;ms.textContent=t;el.style.setProperty('--w',Math.max(92,Math.ceil(ms.getBoundingClientRect().width)+38)+'px');}
+function pose(tf,n,ease){M.style.transition='transform '+(RM?0:n)+'ms '+(ease||'cubic-bezier(.34,1.56,.64,1)');M.style.transform=tf;}
+function lift(tf,n,ease){el.style.transition='transform '+(RM?0:n)+'ms '+ease;el.style.transform=tf;}
+function blink(){el.classList.add('bl');setTimeout(function(){el.classList.remove('bl');},150);}
+function center(){var r=B.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,w:r.width};}
+function ring(cx,cy,size,cls,n){var r=document.createElement('div');r.className='sl-ring '+(cls||'');r.style.cssText='left:'+cx+'px;top:'+cy+'px;width:'+size+'px;height:'+size+'px';document.body.appendChild(r);
+  var a=r.animate([{transform:'translate(-50%,-50%) scale(.15)',opacity:.95},{transform:'translate(-50%,-50%) scale('+(cls==='rip'?9:1)+')',opacity:0}],{duration:RM?20:(n||600),easing:'cubic-bezier(.2,.7,.3,1)'});a.onfinish=function(){r.remove();};}
+
+/* where can it go? positions are document coordinates, so scrolling is part of the hunt */
+function place(){if(hits||busy)return;var sec=document.getElementById('projects')||document.getElementById('about');var w=vw();
+  setPos(Math.max(70,w-(w<700?64:Math.min(180,w*.14))),(sec?sec.offsetTop:700)+Math.min(sec?sec.offsetHeight*.3:200,320));}
+function nearTarget(dx,dy){var w=vw(),top=scrollY+84,bot=scrollY+innerHeight-84,tx=clamp(px+dx,64,w-64),ty=clamp(py+dy,top,bot);
+  function far(x,y){return Math.hypot(x-(mx+scrollX),y-(my+scrollY))>150&&Math.hypot(x-px,y-py)>110;}
+  if(far(tx,ty))return [tx,ty];
+  for(var i=0;i<40;i++){var x=rnd(64,w-64),y=rnd(top,Math.max(top+10,bot));if(far(x,y))return [x,y];}
+  return [tx,ty];}
+function farTarget(){var h=docH(),vh=innerHeight,w=vw(),mid=scrollY+vh/2;
+  for(var i=0;i<40;i++){var y=rnd(200,Math.max(260,h-300)),x=rnd(64,w-64);if(Math.abs(y-mid)>vh*.85)return [x,y];}
+  return [rnd(64,w-64),clamp(mid+vh*1.3,200,Math.max(260,h-300))];}
+
+/* a short zip: squash, stretch with blur, overshoot, settle */
+async function zip(nx,ny){
+  var dx=nx-px,dy=ny-py,d=Math.hypot(dx,dy),a=Math.atan2(dy,dx)*180/Math.PI,dur=clamp(320+d*.4,420,900);
+  lastGone={x:px,y:py,t:Date.now()};blink();
+  var r='rotate('+a+'deg) ';
+  var p1=an(M,[{transform:r+'scale(1,1)',filter:'blur(0)'},{offset:.18,transform:r+'scale(.8,1.22)',filter:'blur(0)'},{offset:.42,transform:r+'scale(1.75,.58)',filter:'blur(3px)'},{offset:.8,transform:r+'scale(.9,1.12)',filter:'blur(0)'},{offset:.92,transform:r+'scale(1.05,.96)'},{transform:r+'scale(1,1)'}],dur);
+  var o=el.animate([{transform:'translate(0,0)',offset:0},{transform:'translate(0,0)',offset:.2,easing:'cubic-bezier(.2,.9,.2,1)'},{transform:'translate('+dx*1.05+'px,'+dy*1.05+'px)',offset:.8},{transform:'translate('+dx+'px,'+dy+'px)'}],{duration:RM?20:dur,fill:'forwards'});
+  await o.finished.catch(function(){});setPos(nx,ny);o.cancel();await p1;}
+/* a long jump: it vanishes and shows up somewhere else (that is the hunt) */
+async function hop(t){
+  lastGone={x:px,y:py,t:Date.now()};blink();
+  var a=await an(M,[{transform:'scale(1,1)',opacity:1,filter:'blur(0)'},{offset:.4,transform:'scale(1.5,.5)',opacity:1},{transform:'scale(0,0)',opacity:0,filter:'blur(4px)'}],300,true);
+  var to=farTarget();setPos(to[0],to[1]);if(t)label(t);a.cancel();M.style.transform='';
+  var b=an(M,[{transform:'scale(0,0)',opacity:0},{offset:.5,transform:'scale(.7,1.4)',opacity:1},{offset:.78,transform:'scale(1.12,.9)'},{transform:'scale(1,1)',opacity:1}],480);
+  var top=py-scrollY;if(top<10)toast('It ran off.','try looking up');else if(top>innerHeight-10)toast('It ran off.','try scrolling down');
+  await b;}
+/* the text vanishes, the body squeezes into a ball, then stretches back out with the new word */
+async function morph(t){el.classList.add('ball');pose('scale(.86,1.12)',220);await sleep(260);label(t);blink();el.classList.remove('ball');pose('scale(1,1)',420);await sleep(440);}
+
+async function hit(){
+  if(busy||bait||done)return;busy=true;hits++;
+  try{
+    if(hits===1){var t=nearTarget(-190,-130);await zip(t[0],t[1]);await morph('Too slow');}
+    else if(hits===2){var t2=nearTarget(220,40);await zip(t2[0],t2[1]);await morph('Nope');}
+    else if(hits===3){await hop('Over here');}
+    else if(hits===4){await hop('Keep up');}
+    else{
+      await morph('Fine.');el.classList.add('mad');await sleep(1500);
+      el.classList.remove('mad');await morph('Click me.');
+      bait=true;baitT=setTimeout(expire,9000);
+    }
+  }finally{busy=false;coolUntil=Date.now()+550;}
+}
+async function expire(){
+  if(!bait||busy)return;bait=false;busy=true;
+  try{hits=2;await morph('Hah.');await sleep(450);await hop('Over here');}
+  finally{busy=false;coolUntil=Date.now()+550;}
+}
+/* the gotcha: flat, ball with angry brows, hop above the cursor, squint, slam, spikes + shockwave */
+async function catchIt(){
+  if(busy)return;busy=true;bait=false;clearTimeout(baitT);
+  try{
+    var cx0=center();
+    blink();pose('scale(1.6,.3)',200,'ease-out');await sleep(230);
+    el.classList.add('ball','mad');pose('scale(1,1)',240);await sleep(320);
+    B.style.cursor='none';
+    lift('translate(0,-100px)',340,'cubic-bezier(.2,.8,.3,1)');pose('scale(.86,1.2)',300);await sleep(380);
+    el.classList.add('squint');await sleep(420);
+    lift('translate(0,0)',150,'cubic-bezier(.7,0,1,.5)');pose('scale(.92,1.14)',140,'ease-in');await sleep(150);
+    el.style.transition='';el.style.transform='';
+    pose('scale(1.55,.5)',70,'ease-out');el.classList.add('spiky');
+    var c=center();ring(c.x,c.y,70,'',700);ring(c.x,c.y,230,'rip',1500);setTimeout(function(){ring(c.x,c.y,230,'rip',1500);},180);setTimeout(function(){ring(c.x,c.y,230,'rip',1500);},360);
+    var mn=document.querySelector('main');if(mn&&!RM)mn.animate([{transform:'translate(0,0)'},{transform:'translate(-6px,4px)'},{transform:'translate(5px,-4px)'},{transform:'translate(-3px,2px)'},{transform:'translate(0,0)'}],{duration:300});
+    burst(c.x,c.y,70);unlock('blob');
+    await sleep(560);
+    B.style.cursor='';el.classList.remove('ball','mad','squint','spiky');label('Gotcha!');blink();pose('scale(1,1)',520);
+    done=true;await sleep(520);
+    if(W)W.say('ok ok. you got it.',2600);
+    setTimeout(function(){if(!busy)label('You got me');},3200);
+  }finally{busy=false;B.style.cursor='';el.style.transition='';el.style.transform='';}
+}
+async function playful(){
+  if(busy)return;busy=true;
+  try{blink();await an(M,[{transform:'scale(1,1)'},{transform:'scale(1.3,.7)'},{transform:'scale(.8,1.3) translateY(-14px)'},{transform:'scale(1,1)'}],520);label(['Again?','Hi!','Still me','Gotcha?'][Math.floor(Math.random()*4)]);}
+  finally{busy=false;}
+}
+
+/* input */
+addEventListener('pointermove',function(e){
+  mx=e.clientX;my=e.clientY;if(e.pointerType!=='mouse')return;
+  var c=center();EY.style.setProperty('--ex',clamp((mx-c.x)/60,-2.5,2.5)+'px');EY.style.setProperty('--ey',clamp((my-c.y)/60,-1.5,1.5)+'px');
+  if(done||busy||bait||Date.now()<coolUntil)return;
+  if(Math.hypot(mx-c.x,my-c.y)<Math.max(c.w/2+34,92))hit();
+},{passive:true});
+B.addEventListener('pointerdown',function(e){e.stopPropagation();mx=e.clientX;my=e.clientY;if(busy)return;if(bait){catchIt();return;}if(done){playful();return;}hit();});
+B.addEventListener('click',function(e){if(e.detail!==0||busy)return;if(bait)catchIt();else if(done)playful();else hit();});
+document.addEventListener('pointerdown',function(e){if(!lastGone||Date.now()-lastGone.t>1800)return;if(Math.hypot(e.pageX-lastGone.x,e.pageY-lastGone.y)<90){ring(e.clientX,e.clientY,34,'tiny',420);lastGone=null;}});
+addEventListener('resize',function(){var w=vw();if(px>w-60)setPos(Math.max(64,w-64),py);if(!hits)place();});
+
+label(done?'You got me':'Click me');
+place();setTimeout(place,900);addEventListener('load',function(){setTimeout(place,300);});
 })();
 
 if(DLC){document.body.classList.add('dlc');labRender();}
