@@ -265,6 +265,14 @@ footer a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--line
 #tchips::-webkit-scrollbar{display:none}
 #tchips button{flex:none;padding:6px 11px;border:1px solid #1d4a30;border-radius:8px;background:#0d1d14;color:#8fe8b8;font:500 12px var(--mono);cursor:pointer}
 #tchips button:active{background:#17402b}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);margin-bottom:10px;cursor:pointer}
+.tg b{display:block;font:600 16px var(--px)}.tg small{display:block;font:400 12.5px var(--mono);color:var(--mut);margin-top:2px}
+.tg input{position:absolute;opacity:0;pointer-events:none}
+.tg i{flex:none;width:50px;height:28px;border-radius:99px;background:var(--panel);border:1px solid var(--line);position:relative;transition:background .2s,border-color .2s}
+.tg i:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--mut);transition:transform .22s cubic-bezier(.3,1.5,.5,1),background .2s}
+.tg input:checked+i{background:var(--acc);border-color:var(--acc)}.tg input:checked+i:after{transform:translateX(22px);background:#14100d}
+.tg input:focus-visible+i{outline:2px solid var(--fg);outline-offset:3px}
+#cm .row{margin-top:16px}
 .kp{border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:14px;margin-bottom:14px;display:grid;gap:12px}
 .kp[hidden]{display:none}
 .kpr{display:flex;justify-content:space-between;align-items:center;gap:14px}
@@ -430,6 +438,7 @@ body.shake main,body.shake footer{animation:pshake .5s}@keyframes pshake{20%{tra
     <div class="cta rv" style="--d:.3s">
       <a class="btn p mag" href="#featured">See my work <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M5 4h7v7"/></svg></a>
       <button class="btn mag" id="sayhi">Say hi</button>
+      <button class="btn mag" id="opencust">Customize</button>
       <button class="btn mag" id="openterm">Open terminal <span class="px" style="opacity:.6">`</span></button>
     </div>
   </div>
@@ -515,8 +524,12 @@ body.shake main,body.shake footer{animation:pshake .5s}@keyframes pshake{20%{tra
   <div id="tchips" aria-label="Command shortcuts"></div>
   <div id="tin"><span>$</span><input id="tinp" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal input"></div>
 </div>
-<div class="modal" id="jm"><div class="mb"><h3>Secrets journal</h3><div class="sub" id="jsub"></div><div class="sl" id="jl"></div><div class="kp" id="kpb" hidden></div><div class="row"><button class="btn s" id="kpt" type="button">Keypad</button><button class="btn s" id="jclose">Close</button></div></div></div>
-<div class="modal" id="dm"><div class="mb dlcm"><div class="px dlct">DLC UNLOCKED</div><h3>Cyber Lab</h3><div class="sub">You found every secret. A new section of the site just opened: cyber puzzles, a base station with all the tools, over 50 more secrets, new moves and gear for Hudson.</div><div class="row"><button class="btn s" id="dlater">Later</button><button class="btn p s" id="dgo">Enter the lab</button></div></div></div>
+<div class="modal" id="jm"><div class="mb"><h3>Secrets journal</h3><div class="sub" id="jsub"></div><div class="sl" id="jl"></div><div class="kp" id="kpb" hidden></div><div class="row"><button class="btn s" id="jcust" type="button">Customize</button><button class="btn s" id="kpt" type="button">Keypad</button><button class="btn s" id="jclose">Close</button></div></div></div>
+<div class="modal" id="cm"><div class="mb"><h3>Customize Hudson</h3><div class="sub">Dress him up. Your choices are saved.</div>
+  <label class="tg"><span><b>Headphones</b><small>Big clay-colored cans.</small></span><input type="checkbox" id="cpP"><i></i></label>
+  <label class="tg"><span><b>Glasses</b><small>Dark shades. They start on once you have found the cipher secret.</small></span><input type="checkbox" id="cpG"><i></i></label>
+  <div class="row"><button class="btn s p" id="cclose" type="button">Done</button></div></div></div>
+<div class="modal" id="dm"><div class="mb dlcm"><div class="px dlct">DLC UNLOCKED</div><h3>Cyber Lab</h3><div class="sub">You found every secret. A new section of the site just opened: cyber puzzles, a base station with all the tools, 50 more secrets, new moves and gear for Hudson.</div><div class="row"><button class="btn s" id="dlater">Later</button><button class="btn p s" id="dgo">Enter the lab</button></div></div></div>
 <div id="toast"></div>
 <noscript><div class="ns"><h2>Hudson</h2><p>This page is a small interactive portfolio. Enable JavaScript to see it, or visit <a href="https://github.com/Hudsoonvid">github.com/Hudsoonvid</a>.</p></div></noscript>
 
@@ -1581,8 +1594,8 @@ var BASEN=SECRETS.length;
  ['c_pat','Head pats','Pat his head. Gently. Five times.'],['c_feet','Shoe poke','Poke his shoes.'],['c_flip','Backflip','Type a gymnastics trick, one word.'],['c_robot','Beep boop','Type what he is secretly.'],
  ['c_salute','Salute','Type a show of respect.'],['c_pizza','Pizza time','Type his favourite food.'],['c_sing','Shower singer','Type what you do in the shower.'],['c_hold','Long hold','Press and hold him. Do not let go.'],
  ['c_poke100','Centurion','Poke him a hundred times in one visit.'],['c_rclick','Context clue','Right-click him.'],
- ['g_name','Name drop','Click the big name up top. A lot.'],['g_chips','Skill collector','Collect every floating skill chip.'],['g_tab','Tab hopper','Leave this tab for a bit, then come back.'],['g_copy','Copycat','Copy something from the page.'],
- ['g_scroll','Speed reader','Scroll really, really fast.'],['g_stay','Loyal visitor','Stay for five minutes.'],['g_night','Night owl','Visit when normal people are asleep.'],['g_foot','Big letters','The giant letters in the footer are ticklish.'],
+ ['g_name','Name drop','Click the big name up top. A lot.'],['g_chips','Skill collector','Collect every floating skill chip.'],['g_copy','Copycat','Copy something from the page.'],
+ ['g_scroll','Speed reader','Scroll really, really fast.'],['g_foot','Big letters','The giant letters in the footer are ticklish.'],
  ['g_iddqd','God mode','An old shooter cheat code.'],['g_xyzzy','Nothing happens','A magic word from a text adventure.'],
  ['s_r1','Back from the dead','Something wet is still on the page. Poke it.'],['s_r2','Round three','He is faster now. Catch him again.'],['s_break','Shattered','Chase him until he runs out of room.']
 ].forEach(function(r){SECRETS.push({id:r[0],n:r[1],h:r[2],g:'lab'});});
@@ -1600,7 +1613,8 @@ function updKeys(){$('#kc').textContent=DLC?nFound()+'/'+SECRETS.length:baseFoun
 var toastT;
 function toast(t,s){var el=$('#toast');el.innerHTML=esc(t)+(s?'<small>'+esc(s)+'</small>':'');el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('on');},3400);}
 var CH=null,W=null,hackOn=false;
-function applyAcc(){if(!CH)return;var nl=labFound();CH.acc.crown=!!found.crown;CH.acc.phones=false;CH.acc.shades=hackOn||!!found.cipher;CH.acc.halo=!!sget('hud.fin');
+var CUST={};try{CUST=JSON.parse(sget('hud.cust')||'{}')||{};}catch(e){CUST={};}
+function applyAcc(){if(!CH)return;var nl=labFound();CH.acc.crown=!!found.crown;CH.acc.phones=!!CUST.phones;CH.acc.shades=CUST.shades===true||(CUST.shades!==false&&(hackOn||!!found.cipher));CH.acc.halo=!!sget('hud.fin');
   CH.acc.cap=DLC&&nl>=5&&!found.crown;CH.acc.scarf=DLC&&nl>=12;CH.acc.cape=DLC&&nl>=20;CH.acc.pack=DLC&&nl>=30;CH.glow=(DLC&&nl>=LABN)?0.45:0;}
 function unlock(id){
   if(found[id])return false;var s=SECRETS.filter(function(x){return x.id===id;})[0];if(!s)return false;
@@ -1640,6 +1654,15 @@ $('#keys').addEventListener('click',openJournal);
 var kpBuilt=false;$('#kpt').addEventListener('click',function(){var b=$('#kpb');if(!kpBuilt){mkKeypad(b);kpBuilt=true;}b.hidden=!b.hidden;if(!b.hidden)setTimeout(function(){b.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});},60);});
 $('#jclose').addEventListener('click',function(){$('#jm').classList.remove('open');});
 $('#jm').addEventListener('click',function(e){if(e.target.id==='jm')$('#jm').classList.remove('open');});
+/* customize: headphones and glasses on or off, saved */
+function custSync(){var p=$('#cpP'),g=$('#cpG');if(p)p.checked=!!CUST.phones;if(g)g.checked=CH?!!CH.acc.shades:(CUST.shades===true||(CUST.shades!==false&&!!found.cipher));}
+function openCust(){custSync();$('#jm').classList.remove('open');$('#cm').classList.add('open');}
+function custSet(k,v,say){CUST[k]=v;sset('hud.cust',JSON.stringify(CUST));applyAcc();custSync();if(W&&!W.sleep&&say)W.say(say,2200);}
+$('#cpP').addEventListener('change',function(){custSet('phones',this.checked,this.checked?'ooh, noise cancelling. now i can code in peace.':'headphones off. back to the real world.');});
+$('#cpG').addEventListener('change',function(){custSet('shades',this.checked,this.checked?'looking sharp.':'my eyes! the light!');});
+$('#cclose').addEventListener('click',function(){$('#cm').classList.remove('open');});
+$('#cm').addEventListener('click',function(e){if(e.target.id==='cm')$('#cm').classList.remove('open');});
+$('#opencust').addEventListener('click',openCust);$('#jcust').addEventListener('click',openCust);
 
 /* ---------- render data ---------- */
 var P=DATA.projects.slice();
@@ -1874,7 +1897,7 @@ function poke(ry){
   var n=W.pokes;
   if(DLC){
     var nw=performance.now();if(nw-pat.t>6000){pat.h=0;pat.f=0;}pat.t=nw;
-    if(n>=100)unlock('c_poke100');
+    W.lp=(W.lp||0)+1;if(W.lp>=100)unlock('c_poke100');
     if(ry!==undefined&&ry<.3){pat.h++;if(pat.h>=5){pat.h=0;unlock('c_pat');W.do('shy',2.2,{},'aww. okay that is actually nice.',2600);return;}}
     else if(ry!==undefined&&ry>.8){pat.f++;if(pat.f>=5){pat.f=0;unlock('c_feet');W.do('jump',.8,{h:3},'my shoes!! they are new!',2600);return;}}
   }
@@ -2051,7 +2074,7 @@ addEventListener('keydown',function(e){
   idleT=0;wake();
   var tg=e.target&&e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA')return;
   if(e.key==='`'||e.key==='~'){e.preventDefault();term.classList.contains('open')?closeTerm():openTerm();return;}
-  if(e.key==='Escape'){$('#jm').classList.remove('open');if(term.classList.contains('open'))closeTerm();return;}
+  if(e.key==='Escape'){$('#jm').classList.remove('open');$('#cm').classList.remove('open');if(term.classList.contains('open'))closeTerm();return;}
   handleKey(e.key.length===1?e.key.toLowerCase():e.key);
 });
 /* the same key logic, so the on-screen keypad can drive it on phones */
@@ -2257,22 +2280,11 @@ function labHelp(){return DLC?'\nlab commands:\n  nmap | ping | ssh | ifconfig |
   $('#h1').addEventListener('click',function(){var n=performance.now();if(n-nt>1800)nc=0;nt=n;nc++;if(nc>=7){nc=0;unlock('g_name');if(W)W.do('dance',2.5,{},'you really like my name.',2400);}});
   /* skill chips */
   var chips={};
-  $$('.chip').forEach(function(c,i){c.style.cursor='pointer';c.addEventListener('click',function(){chips[i]=1;c.style.borderColor='var(--acc2)';burst(c.getBoundingClientRect().left+20,c.getBoundingClientRect().top+10,10);if(Object.keys(chips).length>=$$('.chip').length){unlock('g_chips');}});});
-  /* tab away */
-  var hiddenAt=0;
-  document.addEventListener('visibilitychange',function(){
-    if(document.hidden){hiddenAt=Date.now();}
-    else if(hiddenAt&&Date.now()-hiddenAt>4000){hiddenAt=0;if(DLC){unlock('g_tab');if(W&&!W.sleep)W.do('wave',2.2,{},pick(['oh, you came back!','welcome back. i kept your spot.','where did you go?!']),2600);}}
-  });
+  $$('.chip').forEach(function(c,i){c.style.cursor='pointer';c.addEventListener('click',function(){if(!DLC)return;chips[i]=1;c.style.borderColor='var(--acc2)';burst(c.getBoundingClientRect().left+20,c.getBoundingClientRect().top+10,10);if(Object.keys(chips).length>=$$('.chip').length){unlock('g_chips');}});});
   document.addEventListener('copy',function(){unlock('g_copy');if(DLC&&W&&!W.sleep)W.say('copying my homework? go ahead.',2600);});
   /* speed scroll */
   var ly=scrollY,ws=performance.now(),sacc=0;
   addEventListener('scroll',function(){var n=performance.now();if(n-ws>320){ws=n;sacc=0;}sacc+=Math.abs(scrollY-ly);ly=scrollY;if(sacc>4000){sacc=0;ws=n;unlock('g_scroll');if(DLC&&W&&!W.sleep)W.do('dizzy',1.6,{},'whoa, slow down!',2000);}},{passive:true});
-  /* stay */
-  setTimeout(function(){unlock('g_stay');},300000);
-  /* night owl */
-  function night(){var h=new Date().getHours();if(h>=0&&h<5)unlock('g_night');}
-  setInterval(night,15000);
   /* footer letters */
   var fc=0,ft=0;$('#foot').addEventListener('click',function(){var n=performance.now();if(n-ft>1800)fc=0;ft=n;fc++;if(fc>=5){fc=0;unlock('g_foot');}});
   /* dlc modal buttons */
